@@ -5,6 +5,29 @@
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edific Construtora</title>
+    <!-- Google tag - Google Ads EDIFIC -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11198223183"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-11198223183');
+
+      // Conta uma conversao quando um botao do site abre o WhatsApp
+      (function () {
+        var abrir = window.open;
+        window.open = function (url) {
+          if (typeof url === 'string' && /whatsapp\.com|wa\.me/.test(url)) {
+            gtag('event', 'conversion', {
+              send_to: 'AW-11198223183/weztCKvS_cEZEM-m3dsp',
+              value: 1.0,
+              currency: 'BRL'
+            });
+          }
+          return abrir.apply(window, arguments);
+        };
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
