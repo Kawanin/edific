@@ -1,27 +1,23 @@
 <template>
-    <div @click="openButton">
+    <button type="button" @click="openWhatsapp(message)">
         <span>Saiba Mais</span>
-    </div>
+    </button>
 </template>
 
 <script setup>
-const props = defineProps({
+import { openWhatsapp } from '../utils/whatsapp'
+
+defineProps({
     message: {
         type: String,
     }
 })
-
-function openButton(){
-    let string = props.message;
-    let newString = string.replace(/\s/g, "%20");
-
-    window.open('https://api.whatsapp.com/send?phone=5541999007805&text=' + newString, '_blank')
-}
 </script>
 
 
 <style scoped>
-div{
+button{
+    border: 0;
     font-size: 16px;
     font-weight: 500;
     text-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
@@ -35,10 +31,10 @@ div{
 
     transition: .3s ease-out;
     display: inline-block;
-    text-decoration: none; 
+    text-decoration: none;
     cursor: pointer;
 }
-a:hover{
+button:hover{
     transform: translate(0, -8px);
 }
 </style>

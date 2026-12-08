@@ -1,22 +1,19 @@
 <script setup>
 import WhatsAppIcon from './icons/WhatsAppIcon.vue'
-
-function openWhatsapp(){
-    window.open('https://api.whatsapp.com/send?phone=5541999007805&text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20um%20atendimento!','_blank')
-}
+import { openWhatsapp } from '../utils/whatsapp'
 </script>
 
 <template>
-    <div @click="openWhatsapp">
+    <button type="button" @click="openWhatsapp()">
         <span>Quero contratar!</span>
-        <WhatsAppIcon class="icon"/>
-    </div>
+        <WhatsAppIcon class="icon" aria-hidden="true"/>
+    </button>
 </template>
 
 <style scoped>
-div{
+button{
+    border: 0;
     height: fit-content;
-    padding: 20px 50px;
 
     font-size: 20px;
     font-weight: 500;
@@ -36,7 +33,7 @@ div{
 
     cursor: pointer;
 }
-div:hover{
+button:hover{
     transform: translate(0px, -8px);
 }
 .icon{

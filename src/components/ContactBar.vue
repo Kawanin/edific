@@ -7,24 +7,18 @@
             </div>
         </div>
         <div class="telephone-container">
-            <div @click="openWhatsapp">
+            <div role="button" tabindex="0" @click="openWhatsapp()" @keydown.enter="openWhatsapp()">
                 <TelephoneIcon class="icon"/>
                 <span>{{ telephone }}</span>
             </div>
         </div>
-        <!-- <div class="instagram-container">
-            <div @click="openInstagram">
-                <InstagramIcon class="icon"/>
-                <span>{{ instagram }}</span>
-            </div>
-        </div> -->
     </div>
 </template>
 
 <script setup>
 import EmailIcon from './icons/EmailIcon.vue'
 import TelephoneIcon from './icons/TelephoneIcon.vue'
-import InstagramIcon from './icons/InstagramIcon.vue'
+import { openWhatsapp } from '../utils/whatsapp'
 
 defineProps({
     email: {
@@ -35,20 +29,7 @@ defineProps({
         type: String,
         required: true
     },
-    instagram: {
-        type: String,
-        required: true
-    },
-
-    
 })
-
-function openWhatsapp() {
-    window.open('https://api.whatsapp.com/send?phone=5541999007805&text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20um%20atendimento!','_blank')
-}
-function openInstagram() {
-    window.open('http://google.com','_blank')
-}
 </script>
 
 <style scoped>
@@ -75,7 +56,7 @@ function openInstagram() {
     padding: 0px 28px;
     
 }
-.telephone-container , .instagram-container{
+.telephone-container{
     cursor: pointer;
 }
 .icon{

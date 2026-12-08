@@ -2,7 +2,7 @@
     <div class="wrapper">
         <div class="container">
             <div class="enterprise-logo">
-                <img :src="enterpriseLogo" alt="">
+                <img :src="enterpriseLogo" alt="Edific Construtora">
             </div>
             <div class="social-network">
                 <span>Nossas redes sociais:</span>
@@ -10,26 +10,22 @@
                     <EmailIcon class="icon" />
                     <span>{{ email }}</span>
                 </div>
-               <!--  <div  @click="openInstagram">
-                    <InstagramIcon class="icon" />
-                    <span>{{ instagram }}</span>
-                </div> -->
-                <div  @click="openWhatsapp">
+                <div role="button" tabindex="0" @click="openWhatsapp()" @keydown.enter="openWhatsapp()">
                     <WhatsAppIcon class="icon" />
                     <span>{{ whatsapp }}</span>
                 </div>
             </div>
         </div>
         <div class="copyright-container">
-            <p>Copyright 2024 © Edific Construtora –  Todos os direitos reservados.</p>
+            <p>Copyright {{ new Date().getFullYear() }} © Edific Construtora –  Todos os direitos reservados.</p>
         </div>
     </div>
 </template>
 
 <script setup>
 import EmailIcon from './icons/EmailIcon.vue';
-import InstagramIcon from './icons/InstagramIcon.vue';
 import WhatsAppIcon from './icons/WhatsAppIcon.vue';
+import { openWhatsapp } from '../utils/whatsapp';
 
 defineProps({
     enterpriseLogo: {
@@ -40,22 +36,11 @@ defineProps({
         type: String,
         required: true
     },
-    instagram: {
-        type: String,
-        required: true
-    },
     whatsapp: {
         type: String,
         required: true
     },
 })
-
-function openWhatsapp(){
-    window.open('https://api.whatsapp.com/send?phone=5541999007805&text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20um%20atendimento!','_blank')
-}
-function openInstagram(){
-    window.open('http://google.com','_blank')
-}
 </script>
 
 <style scoped>

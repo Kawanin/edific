@@ -4,7 +4,7 @@ import Card from './components/Card.vue'
 import ContactBar from './components/ContactBar.vue'
 import Card2 from './components/Card2.vue'
 import BottomBar from './components/BottomBar.vue'
-import EnterpriseLogoHorizontalDark from './assets/logo-horizontal-dark.png'
+import EnterpriseLogoHorizontalDark from './assets/logo-horizontal-dark.webp'
 import DroneIcon from './assets/icon_drone.png'
 import ProjetoIcon from './assets/icon_projeto.png'
 import ManutencaoIcon from './assets/icon_manutencao.png'
@@ -20,13 +20,35 @@ import TecnologiaIcon from './assets/icon_tecnologia.png'
 import VizinhancaIcon from './assets/icon_vizinhanca.png'
 import SatisfacaoIcon from './assets/icon_satisfacao.png'
 import WhatsappIcon from './components/icons/WhatsAppIcon.vue'
+
+const servicos = [
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Avaliação de Imóveis!", image: VizinhancaIcon, title: "Avaliação de Imóveis:", subtitle: "Na Avaliação de Imóveis, determinamos o valor de mercado de uma propriedade com base em critérios técnicos. Essencial para negociações, compra, venda, aluguel e financiamentos, garante uma avaliação justa e precisa do valor do imóvel." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Reformas e Construção!", image: ConstrucaoIcon, title: "Reformas e Construção:", subtitle: "Oferecemos serviços completos de reformas e construção, adaptados às suas necessidades. Realizamos desde pequenas reformas residenciais até grandes projetos comerciais, com foco na qualidade, segurança e eficiência. Acompanhamos todas as etapas da obra, assegurando prazo e orçamento estabelecidos." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Projetos de Engenharia Civil!", image: ProjetoIcon, title: "Projetos de Engenharia Civil:", subtitle: "Desenvolvemos projetos de engenharia civil com precisão técnica e inovação. Nossa equipe elabora projetos estruturais, hidráulicos, elétricos e de infraestrutura, integrando soluções sustentáveis. Oferecemos suporte completo desde a concepção até a execução, garantindo funcionalidade, estética e segurança." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Laudo Pericial!", image: LaudoIcon, title: "Laudo Pericial:", subtitle: "Elaboramos laudos periciais técnicos detalhados para avaliar condições de imóveis e construções. Identificamos patologias construtivas, analisamos estruturas e verificamos conformidade com normas. Atuamos em processos judiciais e extrajudiciais, fornecendo relatórios precisos e imparciais para resolução de disputas e decisões fundamentadas." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Inspeção Predial!", image: PredioIcon, title: "Inspeção Predial:", subtitle: "Na Inspeção Predial, avaliamos as condições gerais de um edifício, incluindo instalações elétricas, hidráulicas, sistemas de segurança, revestimentos e áreas comuns. Identificamos problemas e necessidades de manutenção para garantir funcionalidade, segurança e preservação do patrimônio." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Inspeção com Drones!", image: DroneIcon, title: "Inspeção com Drones:", subtitle: "A Inspeção de Drones usa drones para inspecionar áreas de difícil acesso ou grandes extensões, capturando imagens e dados precisos. Isso permite uma análise detalhada e segura, ideal para monitoramento e inspeções em setores como construção, agronegócio e infraestrutura." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Vistoria Cautelar de Vizinhança!", image: CertificadoIcon, title: "Vistoria Cautelar de Vizinhança:", subtitle: "A Vistoria Cautelar de Vizinhança inspeciona e documenta as condições das propriedades vizinhas antes de uma obra, prevenindo conflitos e identificando danos prévios para assegurar a responsabilidade por eventuais danos durante a construção." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Gerenciamento de Obras!", image: ManutencaoIcon, title: "Gerenciamento de Obras:", subtitle: "Oferecemos gerenciamento de obras para garantir que seu projeto seja concluído no prazo e dentro do orçamento. Coordenamos todas as fases da construção, supervisionando cronogramas. Garantimos a resolução rápida de problemas e mantemos tudo alinhado aos objetivos do cliente, assegurando uma execução eficiente." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Laudo de Vistoria de Recebimento e Entrega de Imóveis!", image: CasaIcon, title: "Laudo de Vistoria de Recebimento e Entrega de Imóveis:", subtitle: "O Laudo de Vistoria de Recebimento e Entrega de Imóveis documenta as condições de um imóvel ao ser entregue ou recebido, registrando seu estado de conservação e identificando defeitos ou pendências. Garante transparência e segurança nas transações imobiliárias, prevenindo disputas." },
+  { message: "Olá, vim pelo site e gostaria de mais informações sobre Assistência Técnica em Ações Judiciais!", image: JudicialIcon, title: "Assistência Técnica em Ações Judiciais:", subtitle: "Na Assistência Técnica em Ações Judiciais, oferecemos suporte especializado em questões imobiliárias, elaborando laudos periciais, vistorias e pareceres técnicos para servir como provas em disputas legais, garantindo uma avaliação imparcial e fundamentada para resolver conflitos judiciais." }
+]
+
+const [primeiro, ...outrosServicos] = servicos
+
+const diferenciais = [
+  { title: "Atendimento Personalizado", image: VerificadoIcon, description: "Atendimento personalizado, focado nas necessidades específicas de cada cliente." },
+  { title: "Amplo Conhecimento Técnico", image: MarcadorIcon, description: "Equipe com vasta experiência em projetos complexos, assegurando soluções eficazes e inovadoras." },
+  { title: "Tecnologia de Ponta", image: TecnologiaIcon, description: "Uso de tecnologias da atualidade em diagnósticos e soluções, proporcionando maior precisão e eficiência." },
+  { title: "Satisfação do Cliente Garantida", image: SatisfacaoIcon, description: "Alta taxa de satisfação dos clientes, comprovada por inúmeros depoimentos e casos de sucesso." }
+]
 </script>
 
 <template>
-  <ContactBar email="contato@edificconstrutora.com" telephone="(41) 99900-7805" instagram="/edific.construtora"/>
+  <ContactBar email="contato@edificconstrutora.com" telephone="(41) 99900-7805"/>
 
   <div class="first-page-container">
-      <img :src="EnterpriseLogoHorizontalDark" alt="logo">
+      <img :src="EnterpriseLogoHorizontalDark" alt="Edific Construtora">
       <div class="first-page-text-container">
         <span class="first-page-title">PERÍCIAS, AVALIAÇÕES E DIAGNÓSTICOS DAS EDIFICAÇÕES</span>
         <span class="first-page-subtitle">Seu Parceiro para Obras e Avaliações Imobiliárias.</span>
@@ -36,17 +58,9 @@ import WhatsappIcon from './components/icons/WhatsAppIcon.vue'
 
   <div class="second-page-container">
     <h2>Serviços da Engenharia Diagnóstica</h2>
-    <Card class="second-page-first-card" scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Avaliação de Imóveis!" :image="VizinhancaIcon" title="Avaliação de Imóveis:" subtitle="Na Avaliação de Imóveis, determinamos o valor de mercado de uma propriedade com base em critérios técnicos. Essencial para negociações, compra, venda, aluguel e financiamentos, garante uma avaliação justa e precisa do valor do imóvel."/>
+    <Card class="second-page-first-card" :scopeMessage="primeiro.message" :image="primeiro.image" :title="primeiro.title" :subtitle="primeiro.subtitle"/>
     <div class="second-page-cards-container">
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Reformas e Construção!" :image="ConstrucaoIcon" title="Reformas e Construção:" subtitle="Oferecemos serviços completos de reformas e construção, adaptados às suas necessidades. Realizamos desde pequenas reformas residenciais até grandes projetos comerciais, com foco na qualidade, segurança e eficiência. Acompanhamos todas as etapas da obra, assegurando prazo e orçamento estabelecidos."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Projetos de Engenharia Civil!" :image="ProjetoIcon" title="Projetos de Engenharia Civil:" subtitle="Desenvolvemos projetos de engenharia civil com precisão técnica e inovação. Nossa equipe elabora projetos estruturais, hidráulicos, elétricos e de infraestrutura, integrando soluções sustentáveis. Oferecemos suporte completo desde a concepção até a execução, garantindo funcionalidade, estética e segurança."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Laudo Pericial!" :image="LaudoIcon" title="Laudo Pericial:" subtitle="Elaboramos laudos periciais técnicos detalhados para avaliar condições de imóveis e construções. Identificamos patologias construtivas, analisamos estruturas e verificamos conformidade com normas. Atuamos em processos judiciais e extrajudiciais, fornecendo relatórios precisos e imparciais para resolução de disputas e decisões fundamentadas."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Inspeção Predial!" :image="PredioIcon" title="Inspeção Predial:" subtitle="Na Inspeção Predial, avaliamos as condições gerais de um edifício, incluindo instalações elétricas, hidráulicas, sistemas de segurança, revestimentos e áreas comuns. Identificamos problemas e necessidades de manutenção para garantir funcionalidade, segurança e preservação do patrimônio."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Inspeção com Drones!" :image="DroneIcon" title="Inspeção com Drones:" subtitle="A Inspeção de Drones usa drones para inspecionar áreas de difícil acesso ou grandes extensões, capturando imagens e dados precisos. Isso permite uma análise detalhada e segura, ideal para monitoramento e inspeções em setores como construção, agronegócio e infraestrutura."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Vistoria Cautelar de Vizinhança!" :image="CertificadoIcon" title="Vistoria Cautelar de Vizinhança:" subtitle="A Vistoria Cautelar de Vizinhança inspeciona e documenta as condições das propriedades vizinhas antes de uma obra, prevenindo conflitos e identificando danos prévios para assegurar a responsabilidade por eventuais danos durante a construção."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Gerenciamento de Obras!" :image="ManutencaoIcon" title="Gerenciamento de Obras:" subtitle="Oferecemos gerenciamento de obras para garantir que seu projeto seja concluído no prazo e dentro do orçamento. Coordenamos todas as fases da construção, supervisionando cronogramas. Garantimos a resolução rápida de problemas e mantemos tudo alinhado aos objetivos do cliente, assegurando uma execução eficiente."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Laudo de Vistoria de Recebimento e Entrega de Imóveis!" :image="CasaIcon" title="Laudo de Vistoria de Recebimento e Entrega de Imóveis:" subtitle="O Laudo de Vistoria de Recebimento e Entrega de Imóveis documenta as condições de um imóvel ao ser entregue ou recebido, registrando seu estado de conservação e identificando defeitos ou pendências. Garante transparência e segurança nas transações imobiliárias, prevenindo disputas."/>
-      <Card scopeMessage="Olá, vim pelo site e gostaria de mais informações sobre Assistência Técnica em Ações Judiciais!" :image="JudicialIcon" title="Assistência Técnica em Ações Judiciais:" subtitle="Na Assistência Técnica em Ações Judiciais, oferecemos suporte especializado em questões imobiliárias, elaborando laudos periciais, vistorias e pareceres técnicos para servir como provas em disputas legais, garantindo uma avaliação imparcial e fundamentada para resolver conflitos judiciais."/>
+      <Card v-for="item in outrosServicos" :key="item.title" :scopeMessage="item.message" :image="item.image" :title="item.title" :subtitle="item.subtitle"/>
     </div>
   </div>
 
@@ -55,7 +69,7 @@ import WhatsappIcon from './components/icons/WhatsAppIcon.vue'
       <h2>EDIFIC CONSTRUTORA</h2>
       <p>Realizamos o diagnóstico em edificações buscando garantir a sua integridade e atribuindo soluções aos problemas construtivos, sejam estes originados na fase de projetos, durante a execução da obra, por carência de manutenção, em função de vícios construtivos, ou ainda, em razão de sinistros.</p>
       <p>Com objetivo de ser referência no mercado da perícia técnica e diagnóstica, a Edific Construtora visa priorizar a segurança, a durabilidade e habitabilidade das edificações, além de, atentar a saúde e o bem estar de seus usuários.</p>
-      <p>Possuímos equipes especializadas, buscamos todas as a  tualizações tecnológicas, além de seguir com rigor as normas da associação brasileira de normas técnicas (ABNT).</p>
+      <p>Possuímos equipes especializadas, buscamos todas as atualizações tecnológicas, além de seguir com rigor as normas da associação brasileira de normas técnicas (ABNT).</p>
     </div>
     <QueroContratarButton class="third-page-button"/>
   </div>
@@ -63,13 +77,8 @@ import WhatsappIcon from './components/icons/WhatsAppIcon.vue'
   <div class="fourth-page-container">
     <h2>PORQUE ESCOLHER EDIFIC</h2>
     <div class="fourth-page-cards-container">
-      <Card2 title="Atendimento Personalizado" :image="VerificadoIcon" description="Atendimento personalizado, focado nas necessidades específicas de cada cliente."/>
-      <Card2 title="Amplo Conhecimento Técnico" :image="MarcadorIcon" description="Equipe com vasta experiência em projetos complexos, assegurando soluções eficazes e inovadoras."/>
- 
-      <Card2 title="Tecnologia de Ponta" :image="TecnologiaIcon" description="Uso de tecnologias da atualidade em diagnósticos e soluções, proporcionando maior precisão e eficiência."/>
-      <Card2 title="Satisfação do Cliente Garantida" :image="SatisfacaoIcon" description="Alta taxa de satisfação dos clientes, comprovada por inúmeros depoimentos e casos de sucesso."/>
+      <Card2 v-for="item in diferenciais" :key="item.title" :title="item.title" :image="item.image" :description="item.description"/>
     </div>    
-    <!-- <QueroContratarButton class="fourth-page-button"/> -->
   </div>
 
   <div class="fifth-page-container">
@@ -82,7 +91,7 @@ import WhatsappIcon from './components/icons/WhatsAppIcon.vue'
   </div>
 
   <div class="sixth-page-container">
-    <BottomBar :enterpriseLogo="EnterpriseLogoHorizontalDark" whatsapp="(41) 99900-7805" email="contato@edificconstrutora.com" instagram="@tabengenharia"/>
+    <BottomBar :enterpriseLogo="EnterpriseLogoHorizontalDark" whatsapp="(41) 99900-7805" email="contato@edificconstrutora.com"/>
   </div>
 </template>
 
@@ -257,10 +266,6 @@ import WhatsappIcon from './components/icons/WhatsAppIcon.vue'
   max-width: fit-content;
   gap: 16px;
   padding: 0px 10px;
-}
-
-.fourth-page-button{
-  margin-top: 38px;
 }
 
 @media (max-width: 1060px) {

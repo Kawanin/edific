@@ -1,10 +1,10 @@
 <template>
     <div class="card-container">
-        
+
         <div class="image-container">
             <img :src="image" alt="">
         </div>
-       
+
 
         <div class="text-container">
             <h2 class="title">{{ title }}</h2>
@@ -20,7 +20,7 @@ import SaibaMaisButton from './SaibaMaisButton.vue'
 
 defineProps({
     image: {
-        image: String,
+        type: String,
         required: true
     },
     title: {

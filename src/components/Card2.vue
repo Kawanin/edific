@@ -11,15 +11,15 @@
 <script setup>
 defineProps({
     image: {
-        image: String,
+        type: String,
         required: true
     },
     title: {
-        description: String,
+        type: String,
         required: true
     },
     description: {
-        description: String,
+        type: String,
         required: true
     },
 })
